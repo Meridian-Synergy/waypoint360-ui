@@ -1,5 +1,5 @@
 <script setup lang="ts">
-export type SocialNetwork = 'instagram' | 'linkedin' | 'tiktok' | 'youtube' | 'whatsapp' | 'email' | 'twitter' | 'telegram'
+export type SocialNetwork = 'instagram' | 'linkedin' | 'facebook' | 'tiktok' | 'youtube' | 'whatsapp' | 'email' | 'twitter' | 'telegram'
 
 export interface SocialLinkItem {
   network: SocialNetwork
@@ -45,6 +45,12 @@ withDefaults(defineProps<{
         <path d="M7 10v7M7 7.5v.5" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
         <path d="M11 17v-4c0-1.657 1.343-3 3-3s3 1.343 3 3v4" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
         <path d="M11 10v7" stroke="currentColor" stroke-width="1.75" stroke-linecap="round"/>
+      </svg>
+
+      <!-- Facebook -->
+      <svg v-else-if="item.network === 'facebook'" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+        <rect x="2" y="2" width="20" height="20" rx="5" stroke="currentColor" stroke-width="1.75"/>
+        <path d="M15.5 7.5H14a2 2 0 0 0-2 2V21M9 13h6" stroke="currentColor" stroke-width="1.75" stroke-linecap="round" stroke-linejoin="round"/>
       </svg>
 
       <!-- TikTok -->

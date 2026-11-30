@@ -4,6 +4,7 @@ import WpSocialLinks from './WpSocialLinks.vue'
 const sampleLinks = [
   { network: 'instagram' as const, href: '#', label: 'Instagram' },
   { network: 'linkedin'  as const, href: '#', label: 'LinkedIn'  },
+  { network: 'facebook' as const, href: '#', label: 'Facebook'  },
   { network: 'tiktok'   as const, href: '#', label: 'TikTok'    },
   { network: 'youtube'  as const, href: '#', label: 'YouTube'   },
   { network: 'twitter'  as const, href: '#', label: 'X'         },
