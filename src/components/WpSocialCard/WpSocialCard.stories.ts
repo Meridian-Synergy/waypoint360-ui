@@ -6,7 +6,7 @@ const meta: Meta<typeof WpSocialCard> = {
   component: WpSocialCard,
   tags: ['autodocs'],
   argTypes: {
-    network: { control: 'select', options: ['instagram', 'linkedin', 'tiktok', 'youtube', 'whatsapp', 'email'] },
+    network: { control: 'select', options: ['instagram', 'linkedin', 'facebook', 'tiktok', 'youtube', 'whatsapp', 'email'] },
   },
 }
 export default meta
