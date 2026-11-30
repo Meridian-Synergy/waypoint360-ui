@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.31.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.30.1...v0.31.0) (2026-11-30)
+
+
+### Features
+
+* **reseaux:** Facebook dans WpSocialLinks et WpSocialCard ([#133](https://github.com/Meridian-Synergy/waypoint360-ui/issues/133)) ([d07ccf9](https://github.com/Meridian-Synergy/waypoint360-ui/commit/d07ccf96fe88ebf89637008d3a9a209e33beaa8e))
+
 ## [0.30.1](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.30.0...v0.30.1) (2026-11-25)
 
 
