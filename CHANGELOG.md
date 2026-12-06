@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.32.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.31.0...v0.32.0) (2026-12-06)
+
+
+### Features
+
+* WpTooltip, infobulle accessible au survol, au clavier et au toucher ([#135](https://github.com/Meridian-Synergy/waypoint360-ui/issues/135)) ([aed855b](https://github.com/Meridian-Synergy/waypoint360-ui/commit/aed855b3f457eebf997e401974326910a0758029))
+
 ## [0.31.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.30.1...v0.31.0) (2026-11-30)
 
 
