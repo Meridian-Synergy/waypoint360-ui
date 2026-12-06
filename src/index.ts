@@ -78,6 +78,10 @@ export type { WpPatchShape, WpPatchTier, WpPatchIcon } from './components/WpPatc
 
 export { default as WpShareButton    } from './components/WpShareButton/WpShareButton.vue'
 export { default as WpShareSheet     } from './components/WpShareSheet/WpShareSheet.vue'
+
+export { default as WpTooltip        } from './components/WpTooltip/WpTooltip.vue'
+export { computeTooltipPosition }      from './components/WpTooltip/position'
+export type { TooltipPlacement, TooltipPosition, TooltipRect, TooltipSize, TooltipViewport } from './components/WpTooltip/position'
 export type { ShareNetwork }           from './components/WpShareSheet/WpShareSheet.vue'
 
 // Le seuil du compteur de caractères, exporté pour que l'app n'en garde pas sa
