@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.33.1...v0.34.0) (2026-12-07)
+
+
+### Features
+
+* WpTextDiff, comparaison mot à mot de deux versions d'un texte ([#142](https://github.com/Meridian-Synergy/waypoint360-ui/issues/142)) ([e2ae972](https://github.com/Meridian-Synergy/waypoint360-ui/commit/e2ae97260064f725e31b40ed56e656fad86639fd))
+
 ## [0.33.1](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.33.0...v0.33.1) (2026-12-07)
 
 
