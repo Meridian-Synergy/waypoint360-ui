@@ -52,5 +52,8 @@
     "sql.js": {
       "optional": true
     }
+  },
+  "dependencies": {
+    "diff": "9.0.0"
   }
 }
