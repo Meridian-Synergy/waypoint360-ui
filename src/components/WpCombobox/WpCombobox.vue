@@ -175,6 +175,12 @@ function onBlur(e: FocusEvent) {
   settle()
 }
 
+// Entering the box selects its text, so typing replaces the current label instead of
+// being appended to it ("Matrice 4T" + "mavic" matched nothing).
+function selectText() {
+  if (!typed.value) input.value?.select()
+}
+
 function toggleFromButton() {
   if (props.disabled) return
   if (open.value) closeList()
@@ -209,6 +215,7 @@ const describedBy = computed(() => (props.error || props.hint ? noteId : undefin
         :disabled="disabled"
         @input="onInput"
         @keydown="onKeydown"
+        @focus="selectText"
         @click="openList"
         @blur="onBlur"
       >

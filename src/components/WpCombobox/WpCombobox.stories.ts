@@ -194,3 +194,25 @@ export const Grouped: Story = {
     await expect(shownValue(canvasElement)).toHaveTextContent('valeur : DE')
   },
 }
+
+export const TypingReplacesTheValue: Story = {
+  args: { modelValue: 'm4t' },
+  play: async ({ canvasElement }) => {
+    const input = box(canvasElement)
+    await userEvent.click(input)
+    await userEvent.keyboard('mini')
+    // The current label is selected on focus: typing replaces it, it is not appended.
+    await expect(input).toHaveValue('mini')
+    await expect(within(canvasElement).getByRole('option', { name: /Mini 4 Pro/ })).toBeVisible()
+  },
+}
+
+export const TabIntoReplaces: Story = {
+  args: { modelValue: 'm4t' },
+  play: async ({ canvasElement }) => {
+    const input = box(canvasElement)
+    input.focus()
+    await userEvent.keyboard('air')
+    await expect(input).toHaveValue('air')
+  },
+}
