@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.33.1](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.33.0...v0.33.1) (2026-12-07)
+
+
+### Bug Fixes
+
+* WpCombobox, la frappe remplace le libellé au lieu de s'y ajouter ([#140](https://github.com/Meridian-Synergy/waypoint360-ui/issues/140)) ([a29e739](https://github.com/Meridian-Synergy/waypoint360-ui/commit/a29e73932d2ad7592aae9e24014ca2ec7f89df4b))
+
 ## [0.33.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.32.0...v0.33.0) (2026-12-07)
 
 
