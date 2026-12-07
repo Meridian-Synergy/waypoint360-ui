@@ -169,3 +169,28 @@ export const Dark: Story = {
     await expect(within(canvasElement).getByRole('listbox')).toBeVisible()
   },
 }
+
+const COUNTRIES: WpComboboxOption[] = [
+  { value: 'FR', label: 'France', group: 'Pays de l’EASA', keywords: ['FR'] },
+  { value: 'DE', label: 'Allemagne', group: 'Pays de l’EASA', keywords: ['DE', 'Deutschland'] },
+  { value: 'ES', label: 'Espagne', group: 'Pays de l’EASA', keywords: ['ES', 'España'] },
+  { value: 'CA', label: 'Canada', group: 'Amérique du Nord', keywords: ['CA'] },
+  { value: 'US', label: 'États-Unis', group: 'Amérique du Nord', keywords: ['US', 'USA'] },
+  { value: 'MA', label: 'Maroc', group: 'Autres pays', keywords: ['MA'] },
+]
+
+export const Grouped: Story = {
+  args: { label: 'Pays', options: COUNTRIES, placeholder: 'Tapez le début du pays…' },
+  play: async ({ canvasElement }) => {
+    const input = box(canvasElement)
+    await userEvent.click(input)
+    await expect(within(canvasElement).getByText('Amérique du Nord')).toBeVisible()
+    await userEvent.type(input, 'deutsch')
+    const list = within(canvasElement).getByRole('listbox')
+    await expect(within(list).getAllByRole('option')).toHaveLength(1)
+    await expect(within(list).getByText('Pays de l’EASA')).toBeVisible()
+    await expect(within(list).queryByText('Amérique du Nord')).toBeNull()
+    await userEvent.keyboard('{Enter}')
+    await expect(shownValue(canvasElement)).toHaveTextContent('valeur : DE')
+  },
+}
