@@ -11,6 +11,8 @@ export interface WpComboboxOption {
   keywords?: string[]
   /** Secondary text shown under the label (serial number, e-mail…). Searched too. */
   hint?:     string
+  /** Heading the option is listed under (e.g. "EASA countries"). Options of a group should be contiguous. */
+  group?:    string
 }
 
 export interface WpComboboxMatch {
@@ -63,9 +65,14 @@ export function filterOptions(options: readonly WpComboboxOption[], query: strin
   const q = normalizeSearch(query)
   if (!q) return options.map(option => ({ option }))
   const words = q.split(' ')
+  // With groups, the ranking happens inside each group, groups keeping the caller's order:
+  // a group is never split in two by a better match further down.
+  const groupOrder = new Map<string, number>()
+  for (const o of options) if (!groupOrder.has(o.group ?? '')) groupOrder.set(o.group ?? '', groupOrder.size)
+  const groupOf = (o: WpComboboxOption) => groupOrder.get(o.group ?? '')!
   return options
     .map((option, index) => ({ option, index, r: rank(option, q, words) }))
     .filter((m): m is { option: WpComboboxOption, index: number, r: { score: number, via?: string } } => m.r !== null)
-    .sort((a, b) => a.r.score - b.r.score || a.index - b.index)
+    .sort((a, b) => groupOf(a.option) - groupOf(b.option) || a.r.score - b.r.score || a.index - b.index)
     .map(({ option, r }) => (r.via ? { option, via: r.via } : { option }))
 }

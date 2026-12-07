@@ -70,3 +70,22 @@ describe('filterOptions', () => {
     expect(values('wingtra')).toEqual([])
   })
 })
+
+describe('filterOptions with groups', () => {
+  const COUNTRIES: WpComboboxOption[] = [
+    { value: 'FR', label: 'France', group: 'EASA' },
+    { value: 'DE', label: 'Allemagne', group: 'EASA' },
+    { value: 'CA', label: 'Canada', group: 'Amérique du Nord' },
+    { value: 'US', label: 'États-Unis', group: 'Amérique du Nord' },
+    { value: 'AN', label: 'Andorre', group: 'Autres' },
+  ]
+  it('keeps the groups in the given order, ranking inside each group', () => {
+    // "an" starts "Andorre" (best score) but Andorre's group comes last, and France matches inside a word only.
+    expect(filterOptions(COUNTRIES, 'an').map(m => m.option.value)).toEqual(['FR', 'CA', 'AN'])
+  })
+  it('never splits a group', () => {
+    const groups = filterOptions(COUNTRIES, 'a').map(m => m.option.group)
+    const seen: string[] = []
+    for (const g of groups) if (seen.at(-1) !== g) { expect(seen).not.toContain(g); seen.push(g!) }
+  })
+})

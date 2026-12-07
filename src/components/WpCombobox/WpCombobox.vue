@@ -232,10 +232,14 @@ const describedBy = computed(() => (props.error || props.hint ? noteId : undefin
         :aria-label="label || undefined"
         @mousedown.prevent
       >
+        <template v-for="(m, i) in shown" :key="m.option.value">
         <li
-          v-for="(m, i) in shown"
+          v-if="m.option.group && m.option.group !== shown[i - 1]?.option.group"
+          class="wp-combobox__group"
+          role="presentation"
+        >{{ m.option.group }}</li>
+        <li
           :id="optionId(i)"
-          :key="m.option.value"
           role="option"
           :aria-selected="m.option.value === modelValue"
           :aria-disabled="m.option.disabled || undefined"
@@ -251,6 +255,7 @@ const describedBy = computed(() => (props.error || props.hint ? noteId : undefin
           <span v-if="m.via" class="wp-combobox__option-hint">{{ viaText }} « {{ m.via }} »</span>
           <span v-else-if="m.option.hint" class="wp-combobox__option-hint">{{ m.option.hint }}</span>
         </li>
+        </template>
         <li v-if="!shown.length" class="wp-combobox__empty" role="presentation">{{ noResultsText }}</li>
         <li v-else-if="truncated" class="wp-combobox__more" role="presentation">…</li>
       </ul>
@@ -338,6 +343,12 @@ const describedBy = computed(() => (props.error || props.hint ? noteId : undefin
 .wp-combobox__option--selected .wp-combobox__option-label { font-weight: 600; }
 .wp-combobox__option--disabled { opacity: 0.5; cursor: not-allowed; }
 .wp-combobox__option-hint { font-size: 0.75rem; color: var(--wp-color-text-sub, var(--wp-color-muted, #8C95AA)); }
+.wp-combobox__group {
+  padding: 8px var(--wp-space-md, 16px) 4px;
+  font-family: var(--wp-font-body, 'Barlow', sans-serif);
+  font-size: 0.6875rem; font-weight: 600; letter-spacing: 0.04em; text-transform: uppercase;
+  color: var(--wp-color-text-sub, var(--wp-color-muted, #8C95AA));
+}
 .wp-combobox__empty,
 .wp-combobox__more {
   padding: 7px var(--wp-space-md, 16px);
