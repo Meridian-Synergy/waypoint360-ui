@@ -1,5 +1,13 @@
 # Changelog
 
+## [0.33.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.32.0...v0.33.0) (2026-12-07)
+
+
+### Features
+
+* WpCombobox, choix avec saisie et recherche (motif WAI-ARIA Combobox) ([#137](https://github.com/Meridian-Synergy/waypoint360-ui/issues/137)) ([7264e61](https://github.com/Meridian-Synergy/waypoint360-ui/commit/7264e61a8dac8414880cfb9aabb3bbbbde191e92))
+* WpCombobox, options regroupées sous un intitulé ([#139](https://github.com/Meridian-Synergy/waypoint360-ui/issues/139)) ([17d9763](https://github.com/Meridian-Synergy/waypoint360-ui/commit/17d976348758f580ded5371ee953ef13febb37e6))
+
 ## [0.32.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.31.0...v0.32.0) (2026-12-06)
 
 
