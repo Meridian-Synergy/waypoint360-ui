@@ -1,4 +1,5 @@
 import type { Meta, StoryObj } from '@storybook/vue3'
+import { expect, within } from 'storybook/test'
 import WpTextarea from './WpTextarea.vue'
 
 const meta: Meta<typeof WpTextarea> = {
@@ -32,4 +33,16 @@ export const Dark: Story = {
   args: { label: 'Autres informations utiles', placeholder: 'Nombre de vols, durée moyenne…' },
   parameters: { backgrounds: { default: 'dark' } },
   decorators: [() => ({ template: '<div style="--wp-scheme: dark; --wp-color-input-bg: rgba(255,255,255,0.04); --wp-color-input-text: #fff; --wp-color-text-sub: #f2f2f7; --wp-color-border: rgba(255,255,255,0.08);"><story /></div>' })],
+}
+
+// ⚠️ Le libellé doit nommer le champ : sans ce lien, un lecteur d'écran annonce un champ sans nom
+// (WCAG 1.3.1 et 4.1.2). Le contrôle d'accessibilité de Storybook avertit sans bloquer : ce test bloque.
+export const LibelleRelie: Story = {
+  args: { label: 'Note', hint: 'Où l\'accord a été donné.' },
+  play: async ({ canvasElement }) => {
+    const champ = within(canvasElement).getByLabelText('Note')
+    await expect(champ.tagName).toBe('TEXTAREA')
+    await expect(champ.getAttribute('aria-describedby')).toBeTruthy()
+    await expect(canvasElement.querySelector(`#${champ.getAttribute('aria-describedby')}`)?.textContent).toContain('accord')
+  },
 }

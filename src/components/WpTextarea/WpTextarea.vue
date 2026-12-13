@@ -22,6 +22,8 @@ const props = withDefaults(defineProps<{
    * à la place de l'application, mais il peut refuser de faire semblant.
    */
   limitLabel?:  string
+  /** Id of the textarea; generated when absent. */
+  id?:          string
 }>(), {
   disabled: false,
   required: false,
@@ -35,8 +37,12 @@ const level  = computed(() => wpCharCountLevel(length.value, props.maxlength ?? 
 </script>
 
 <template>
-  <WpField :label="label" :required="required" :hint="hint" :error="error">
+  <WpField v-slot="{ id: fieldId, describedBy, invalid }" :label="label" :required="required" :hint="hint" :error="error" :control-id="id">
     <textarea
+      :id="fieldId"
+      :aria-describedby="describedBy"
+      :aria-invalid="invalid || undefined"
+      :aria-required="required || undefined"
       :class="['wp-textarea', { 'wp-textarea--error': error }]"
       :placeholder="placeholder"
       :value="modelValue"
@@ -50,7 +56,7 @@ const level  = computed(() => wpCharCountLevel(length.value, props.maxlength ?? 
       :class="['wp-textarea__count', `wp-textarea__count--${level}`]"
       aria-live="polite"
     >
-      {{ length }}/{{ maxlength }}<template v-if="level === 'max' && limitLabel"> — {{ limitLabel }}</template>
+      {{ length }}/{{ maxlength }}<template v-if="level === 'max' && limitLabel"> · {{ limitLabel }}</template>
     </span>
   </WpField>
 </template>
