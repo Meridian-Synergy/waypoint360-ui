@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.34.1](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.34.0...v0.34.1) (2026-12-13)
+
+
+### Bug Fixes
+
+* **a11y:** libellés reliés à leur champ (WpInput, WpTextarea, WpSelect, WpRadioGroup) ([#144](https://github.com/Meridian-Synergy/waypoint360-ui/issues/144)) ([0d5ad44](https://github.com/Meridian-Synergy/waypoint360-ui/commit/0d5ad44f3d9b961319feabd2b824c1e175061fa1))
+
 ## [0.34.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.33.1...v0.34.0) (2026-12-07)
 
 
