@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { ref, computed, onMounted, onBeforeUnmount } from 'vue'
+import { ref, computed, onMounted, onBeforeUnmount, useAttrs, useId } from 'vue'
 
 const props = withDefaults(defineProps<{
   modelValue?: string
@@ -35,6 +35,12 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 // inner <input>, not the root wrapper — otherwise they no-op on a <div>.
 defineOptions({ inheritAttrs: false })
 
+// The label must point at its input, or a screen reader announces the field without its name (WCAG 1.3.1, 4.1.2).
+const attrs   = useAttrs()
+const autoId  = useId()
+const inputId = computed(() => (typeof attrs.id === 'string' && attrs.id) || autoId)
+const noteId  = computed(() => `${inputId.value}-note`)
+
 const inputEl  = ref<HTMLInputElement>()
 const revealed = ref(false)
 // Announced by the aria-live region on each toggle (GOV.UK reveal pattern):
@@ -63,11 +69,14 @@ onBeforeUnmount(() => formEl?.removeEventListener('submit', remask))
 
 <template>
   <div class="wp-field">
-    <label v-if="label" class="wp-field__label">{{ label }}</label>
+    <label v-if="label" :for="inputId" class="wp-field__label">{{ label }}</label>
     <div class="wp-input-wrap">
       <input
         ref="inputEl"
         v-bind="$attrs"
+        :id="inputId"
+        :aria-describedby="error || hint ? noteId : undefined"
+        :aria-invalid="error ? true : undefined"
         :class="['wp-input', { 'wp-input--error': error, 'wp-input--revealable': showReveal }]"
         :type="resolvedType"
         :placeholder="placeholder"
@@ -94,8 +103,8 @@ onBeforeUnmount(() => formEl?.removeEventListener('submit', remask))
       </button>
     </div>
     <span class="wp-sr-only" role="status" aria-live="polite">{{ announcement }}</span>
-    <span v-if="error" class="wp-field__error">{{ error }}</span>
-    <span v-else-if="hint" class="wp-field__hint">{{ hint }}</span>
+    <span v-if="error" :id="noteId" class="wp-field__error">{{ error }}</span>
+    <span v-else-if="hint" :id="noteId" class="wp-field__hint">{{ hint }}</span>
   </div>
 </template>
 

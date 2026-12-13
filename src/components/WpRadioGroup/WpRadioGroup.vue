@@ -26,8 +26,15 @@ const name = useId()
 </script>
 
 <template>
-  <WpField :label="label" :required="required" :hint="hint" :error="error">
-    <div class="wp-radio-group">
+  <WpField v-slot="{ labelId, describedBy, invalid }" group :label="label" :required="required" :hint="hint" :error="error">
+    <div
+      class="wp-radio-group"
+      role="radiogroup"
+      :aria-labelledby="labelId"
+      :aria-describedby="describedBy"
+      :aria-invalid="invalid || undefined"
+      :aria-required="required || undefined"
+    >
       <label
         v-for="opt in options"
         :key="opt.value"

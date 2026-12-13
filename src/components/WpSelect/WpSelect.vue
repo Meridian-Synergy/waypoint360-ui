@@ -16,6 +16,8 @@ withDefaults(defineProps<{
   error?:       string
   disabled?:    boolean
   required?:    boolean
+  /** Id of the select; generated when absent. */
+  id?:          string
 }>(), {
   disabled: false,
   required: false,
@@ -25,8 +27,12 @@ const emit = defineEmits<{ 'update:modelValue': [value: string] }>()
 </script>
 
 <template>
-  <WpField :label="label" :required="required" :hint="hint" :error="error">
+  <WpField v-slot="{ id: fieldId, describedBy, invalid }" :label="label" :required="required" :hint="hint" :error="error" :control-id="id">
     <select
+      :id="fieldId"
+      :aria-describedby="describedBy"
+      :aria-invalid="invalid || undefined"
+      :aria-required="required || undefined"
       :class="['wp-select', { 'wp-select--error': error }]"
       :value="modelValue"
       :disabled="disabled"

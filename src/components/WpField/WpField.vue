@@ -2,22 +2,43 @@
 // Shared form-field chrome: label (+ required mark), default slot for the control,
 // and a hint/error line. Reused by WpTextarea/WpSelect/WpRadioGroup/WpCheckbox so
 // every form control shares the same anatomy as WpInput.
-withDefaults(defineProps<{
-  label?:    string
-  required?: boolean
-  hint?:     string
-  error?:    string
+import { computed, useId } from 'vue'
+
+const props = withDefaults(defineProps<{
+  label?:     string
+  required?:  boolean
+  hint?:      string
+  error?:     string
+  /** Id of the control; generated when absent. */
+  controlId?: string
+  /** A group of controls (radios): the label names the group instead of pointing at one control. */
+  group?:     boolean
 }>(), {
   required: false,
+  group:    false,
 })
+
+// The label must point at its control, or a screen reader announces the field without its name (WCAG 1.3.1, 4.1.2).
+const autoId      = useId()
+const id          = computed(() => props.controlId || autoId)
+const labelId     = computed(() => `${id.value}-label`)
+const noteId      = computed(() => `${id.value}-note`)
+const describedBy = computed(() => (props.error || props.hint ? noteId.value : undefined))
+const slotProps   = computed(() => ({
+  id:          id.value,
+  labelId:     props.label ? labelId.value : undefined,
+  describedBy: describedBy.value,
+  invalid:     !!props.error,
+}))
 </script>
 
 <template>
   <div class="wp-field">
-    <label v-if="label" class="wp-field__label">{{ label }}<span v-if="required" class="wp-field__req"> *</span></label>
-    <slot />
-    <span v-if="error" class="wp-field__error">{{ error }}</span>
-    <span v-else-if="hint" class="wp-field__hint">{{ hint }}</span>
+    <span v-if="label && group" :id="labelId" class="wp-field__label">{{ label }}<span v-if="required" class="wp-field__req"> *</span></span>
+    <label v-else-if="label" :id="labelId" :for="id" class="wp-field__label">{{ label }}<span v-if="required" class="wp-field__req"> *</span></label>
+    <slot v-bind="slotProps" />
+    <span v-if="error" :id="noteId" class="wp-field__error">{{ error }}</span>
+    <span v-else-if="hint" :id="noteId" class="wp-field__hint">{{ hint }}</span>
   </div>
 </template>
 
