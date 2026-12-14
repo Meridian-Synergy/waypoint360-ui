@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.35.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.34.1...v0.35.0) (2026-12-14)
+
+
+### Features
+
+* **WpDataTable:** lignes dépliables sur un détail ([#146](https://github.com/Meridian-Synergy/waypoint360-ui/issues/146)) ([31128d2](https://github.com/Meridian-Synergy/waypoint360-ui/commit/31128d264eeb50a03bb86924dd4e79f7198624cd))
+
 ## [0.34.1](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.34.0...v0.34.1) (2026-12-13)
 
 
