@@ -126,15 +126,17 @@ describe('WpDataTable — ce qu\'il expose, et ce qu\'il refuse', () => {
     // Une fiche retirée de l'annuaire s'estompe en entier ; ça ne s'exprime
     // pas dans une cellule.
     expect(source).toContain('rowClass?: (row: T, index: number)')
-    expect(source).toContain(':class="rowClass?.(row, i)"')
+    expect(source).toMatch(/<tr\s[^>]*:class="\[?rowClass\?\.\(row, i\)/)
   })
 
   it('n\'expose AUCUN clic de ligne', () => {
     // ⚠️ Un `<tr @click>` n'est atteignable qu'à la souris : ni tabulation, ni
     // Entrée, rien d'annoncé. Un composant partagé multiplierait ce défaut par
     // le nombre de ses usages. Le lien va dans une cellule, où c'est un lien.
+    // Le bouton d'ouverture d'une ligne dépliable est un vrai <button> : c'est la LIGNE qui ne doit pas écouter.
     const tbody = source.slice(source.indexOf('<tbody>'), source.indexOf('</tbody>'))
-    expect(tbody).not.toContain('@click')
+    expect(tbody).not.toMatch(/<tr\b[^>]*@click/)
+    expect(tbody).not.toMatch(/<td\b[^>]*@click/)
     expect(source).not.toContain("'row-click'")
   })
 

@@ -1,4 +1,5 @@
 <script setup lang="ts" generic="T extends Record<string, unknown>">
+import { ref, useId } from 'vue'
 import WpLoadingState from '../WpLoadingState/WpLoadingState.vue'
 
 /**
@@ -55,13 +56,35 @@ const props = withDefaults(defineProps<{
    * surface avec d'autres éléments : une carte dans une carte se voit.
    */
   surface?: boolean
+  /**
+   * Lignes qui s'ouvrent sur un détail (emplacement `#row-detail`). Le bouton vit dans une
+   * première colonne étroite, sur les seules lignes où la fonction rend `true`.
+   *
+   * ⚠️ UN VRAI BOUTON, PAS LA LIGNE CLIQUABLE : même raison que l'absence de `@click` de
+   * ligne. `expandLabel` est obligatoire avec lui, sinon le bouton n'annonce rien.
+   */
+  expandable?: (row: T, index: number) => boolean
+  /** Nom accessible du bouton d'ouverture (le design system ne traduit pas). */
+  expandLabel?: string
 }>(), {
   rowKey: 'id',
   loading: false,
   loadingLabel: '',
   emptyLabel: '',
   surface: true,
+  expandable: undefined,
+  expandLabel: '',
 })
+
+const uid = useId()
+const ouvertes = ref(new Set<string | number>())
+
+function basculer(k: string | number) {
+  const next = new Set(ouvertes.value)
+  if (next.has(k)) next.delete(k)
+  else next.add(k)
+  ouvertes.value = next
+}
 
 function cle(row: T, i: number): string | number {
   const v = row[props.rowKey]
@@ -94,19 +117,46 @@ function classesCellule(c: WpColumn): Record<string, boolean> {
       <table class="wp-data-table">
         <thead>
           <tr>
+            <th v-if="expandable" class="wp-data-table__toggle" scope="col"><span class="wp-data-table__sr">{{ expandLabel }}</span></th>
             <th v-for="c in columns" :key="c.key" :class="classesCellule(c)" :scope="'col'">
               <slot :name="`header-${c.key}`" :column="c">{{ c.label }}</slot>
             </th>
           </tr>
         </thead>
         <tbody>
-          <tr v-for="(row, i) in rows" :key="cle(row, i)" :class="rowClass?.(row, i)">
-            <td v-for="c in columns" :key="c.key" :class="classesCellule(c)">
-              <slot :name="`cell-${c.key}`" :row="row" :column="c" :index="i">
-                {{ row[c.key] }}
-              </slot>
-            </td>
-          </tr>
+          <template v-for="(row, i) in rows" :key="cle(row, i)">
+            <tr :class="[rowClass?.(row, i), { 'wp-data-table__row--open': ouvertes.has(cle(row, i)) }]">
+              <td v-if="expandable" class="wp-data-table__toggle">
+                <button
+                  v-if="expandable(row, i)"
+                  type="button"
+                  class="wp-data-table__toggle-btn"
+                  :aria-expanded="ouvertes.has(cle(row, i))"
+                  :aria-controls="`${uid}-detail-${i}`"
+                  :aria-label="expandLabel"
+                  data-testid="wp-data-table-toggle"
+                  @click="basculer(cle(row, i))"
+                >
+                  <span class="wp-data-table__chevron" aria-hidden="true" />
+                </button>
+              </td>
+              <td v-for="c in columns" :key="c.key" :class="classesCellule(c)">
+                <slot :name="`cell-${c.key}`" :row="row" :column="c" :index="i">
+                  {{ row[c.key] }}
+                </slot>
+              </td>
+            </tr>
+            <tr
+              v-if="expandable && ouvertes.has(cle(row, i)) && expandable(row, i)"
+              :id="`${uid}-detail-${i}`"
+              class="wp-data-table__detail"
+              data-testid="wp-data-table-detail"
+            >
+              <td :colspan="columns.length + 1">
+                <slot name="row-detail" :row="row" :index="i" />
+              </td>
+            </tr>
+          </template>
         </tbody>
       </table>
     </div>
@@ -150,6 +200,46 @@ function classesCellule(c: WpColumn): Record<string, boolean> {
 }
 
 .wp-data-table tbody tr:hover { background: var(--wp-color-active, #e7f2fb); }
+/* Le détail prolonge sa ligne : même fond, sans trait entre les deux. */
+.wp-data-table tbody tr.wp-data-table__row--open td { border-bottom: none; }
+.wp-data-table tbody tr.wp-data-table__detail,
+.wp-data-table tbody tr.wp-data-table__detail:hover { background: var(--wp-color-surface2, #f4f6fb); }
+.wp-data-table tbody tr.wp-data-table__detail > td { padding: 8px 12px 12px 44px; }
+
+.wp-data-table th.wp-data-table__toggle,
+.wp-data-table td.wp-data-table__toggle { width: 32px; padding-right: 0; }
+.wp-data-table__toggle-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 24px;
+  height: 24px;
+  padding: 0;
+  border: 1px solid var(--wp-color-border, #d5dced);
+  border-radius: 6px;
+  background: var(--wp-color-surface, #fff);
+  color: var(--wp-color-text-sub, #5b6684);
+  cursor: pointer;
+}
+.wp-data-table__toggle-btn:hover { color: var(--wp-color-text, #16203a); }
+.wp-data-table__toggle-btn:focus-visible { outline: 2px solid var(--wp-color-sky, #00a6e8); outline-offset: 2px; }
+.wp-data-table__chevron {
+  width: 0;
+  height: 0;
+  border-top: 4px solid transparent;
+  border-bottom: 4px solid transparent;
+  border-left: 5px solid currentColor;
+  transition: transform var(--wp-transition, 150ms ease);
+}
+.wp-data-table__toggle-btn[aria-expanded="true"] .wp-data-table__chevron { transform: rotate(90deg); }
+.wp-data-table__sr {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip: rect(0 0 0 0);
+  white-space: nowrap;
+}
 .wp-data-table tbody tr:last-child td { border-bottom: none; }
 
 .wp-data-table__num {
