@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.35.0...v0.36.0) (2026-12-21)
+
+
+### Features
+
+* **section-nav:** sommaire de page repliable, section courante suivie au défilement ([#148](https://github.com/Meridian-Synergy/waypoint360-ui/issues/148)) ([6214e04](https://github.com/Meridian-Synergy/waypoint360-ui/commit/6214e04ce0bffdcc7ea20e12314168efab521b73))
+
 ## [0.35.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.34.1...v0.35.0) (2026-12-14)
 
 
