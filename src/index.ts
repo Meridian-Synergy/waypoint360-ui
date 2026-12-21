@@ -42,6 +42,9 @@ export type { ContextOption, Universe } from './components/WpContextSwitcher/WpC
 
 export { default as WpTabs           } from './components/WpTabs/WpTabs.vue'
 export type { WpTabItem }              from './components/WpTabs/WpTabs.vue'
+export { default as WpSectionNav     } from './components/WpSectionNav/WpSectionNav.vue'
+export type { WpSectionNavItem }       from './components/WpSectionNav/WpSectionNav.vue'
+export { activeSectionId, initialOpen } from './utils/section-nav'
 
 export { default as WpBreadcrumb     } from './components/WpBreadcrumb/WpBreadcrumb.vue'
 export type { BreadcrumbItem }         from './components/WpBreadcrumb/WpBreadcrumb.vue'
