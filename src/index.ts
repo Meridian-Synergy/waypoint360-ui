@@ -42,6 +42,8 @@ export type { ContextOption, Universe } from './components/WpContextSwitcher/WpC
 
 export { default as WpTabs           } from './components/WpTabs/WpTabs.vue'
 export type { WpTabItem }              from './components/WpTabs/WpTabs.vue'
+export { default as WpStepTrail      } from './components/WpStepTrail/WpStepTrail.vue'
+export type { WpStep, WpStepState }   from './components/WpStepTrail/WpStepTrail.vue'
 export { default as WpSectionNav     } from './components/WpSectionNav/WpSectionNav.vue'
 export type { WpSectionNavItem }       from './components/WpSectionNav/WpSectionNav.vue'
 export { activeSectionId, initialOpen } from './utils/section-nav'
