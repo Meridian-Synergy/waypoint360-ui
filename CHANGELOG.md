@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.37.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.36.1...v0.37.0) (2026-12-23)
+
+
+### Features
+
+* **WpStepTrail:** the product's step trail, as progress indicator or tablist ([#152](https://github.com/Meridian-Synergy/waypoint360-ui/issues/152)) ([bb6d456](https://github.com/Meridian-Synergy/waypoint360-ui/commit/bb6d4564cefc0358da5b8e13405705d2383e6360))
+
 ## [0.36.1](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.36.0...v0.36.1) (2026-12-23)
 
 
