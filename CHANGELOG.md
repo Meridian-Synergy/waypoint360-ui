@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.36.1](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.36.0...v0.36.1) (2026-12-23)
+
+
+### Bug Fixes
+
+* **tabs:** draw the bar line inside it so the bar never scrolls vertically ([#150](https://github.com/Meridian-Synergy/waypoint360-ui/issues/150)) ([90d27ed](https://github.com/Meridian-Synergy/waypoint360-ui/commit/90d27ed7417908cebcbec526d813c07c2956040f))
+
 ## [0.36.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.35.0...v0.36.0) (2026-12-21)
 
 
