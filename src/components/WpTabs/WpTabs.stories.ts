@@ -47,6 +47,10 @@ export const Buttons: Story = {
     const c = within(canvasElement)
     await userEvent.click(c.getByRole('button', { name: 'Carte' }))
     await expect(args.onSelect).toHaveBeenCalledWith('b')
+    // ⚠️ The bar scrolls sideways, so any overflow downwards makes it scroll vertically too:
+    // with classic scrollbars (Windows) it showed arrows under two tabs (agri, 23/12).
+    const bar = canvasElement.querySelector('.wp-tabs__bar') as HTMLElement
+    await expect(bar.scrollHeight).toBeLessThanOrEqual(bar.clientHeight)
   },
 }
 
