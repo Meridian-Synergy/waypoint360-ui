@@ -102,7 +102,10 @@ const linkProps = (item: WpTabItem) => (props.as === 'a' ? { href: item.to } : {
   list-style:      none;
   overflow-x:      auto;
   scrollbar-width: thin;
-  border-bottom:   1px solid var(--wp-color-border, #D5D9E4);
+  /* An inset line, not a border: the current tab's underline covers it from inside the bar.
+     With a border the underline had to overlap it by 1px, and that pixel made the bar
+     scroll vertically (arrows with classic scrollbars). */
+  box-shadow:      inset 0 -1px 0 var(--wp-color-border, #D5D9E4);
 }
 
 .wp-tabs__item { flex: 0 0 auto; }
@@ -112,8 +115,6 @@ const linkProps = (item: WpTabItem) => (props.as === 'a' ? { href: item.to } : {
   align-items:     center;
   gap:             8px;
   padding:         10px 14px;
-  /* Overlaps the bar border so the current tab's underline replaces it. */
-  margin-bottom:   -1px;
   border:          0;
   border-bottom:   2px solid transparent;
   background:      transparent;
