@@ -2,6 +2,23 @@
 
 This file provides guidance to Claude Code (claude.ai/code) when working with code in this repository.
 
+## Tickets et releases dans ProductBuilder360 (ABSOLU)
+
+Décision de Denis du 2026-12-25 : **tout travail sur Waypoint360 passe par un ticket de l'espace WP360** de
+ProductBuilder360 (serveur MCP `productbuilder360-wp360`, clé dans `waypoint360/.secrets/productbuilder360.env`).
+
+1. **Avant de coder** : chercher le ticket (`list_tickets`, `get_ticket`) ou le créer (`create_ticket`). Une
+   fonctionnalité = un ticket parent et un ticket fils par composant, chacun avec son périmètre (`scope`). Puis le
+   prendre : `update_ticket` avec `take: true`.
+2. **Dans le corps de chaque PR** : une ligne `Ticket: WP360-n`. GitHub prévient ProductBuilder360 de la fusion, et la
+   page Versions range la PR sous son tag.
+3. **À la fusion** : `comment_ticket` avec `kind: "delivery_note"` pour ce que Denis doit savoir (migration, réglage,
+   point à tester).
+4. **Après chaque déploiement** : `declare_deployment`.
+5. Les règles de Denis restent : plan puis go, branche et PR, **jamais de déploiement sans go explicite**.
+
+---
+
 ## Language rule — ABSOLUTE
 
 **All code must be written in English, no exception:**
