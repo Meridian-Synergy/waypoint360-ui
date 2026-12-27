@@ -1,5 +1,12 @@
 # Changelog
 
+## [0.38.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.37.0...v0.38.0) (2026-12-27)
+
+
+### Features
+
+* **phone:** dialling codes and examples for 24 more countries ([#158](https://github.com/Meridian-Synergy/waypoint360-ui/issues/158)) ([37da65f](https://github.com/Meridian-Synergy/waypoint360-ui/commit/37da65fc674b40facca83f399bc2a49b7dd0e347))
+
 ## [0.37.0](https://github.com/Meridian-Synergy/waypoint360-ui/compare/v0.36.1...v0.37.0) (2026-12-23)
 
 
