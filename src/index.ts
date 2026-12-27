@@ -98,7 +98,7 @@ export type { ShareNetwork }           from './components/WpShareSheet/WpShareSh
 // Le seuil du compteur de caractères, exporté pour que l'app n'en garde pas sa
 // propre définition : deux quotas qui divergent, c'est un compteur qui ment.
 export { wpCharCountLevel, WP_CHAR_WARN_RATIO, type WpCharCountLevel } from './utils/char-count'
-export { toE164, formatPhone, phoneCountryMismatch, DIAL_CODES } from './utils/phone'
+export { toE164, formatPhone, phoneCountryMismatch, exempleInternational, DIAL_CODES } from './utils/phone'
 export { isEmailShaped, normaliseEmail } from './utils/email'
 // Exporté pour les consommateurs qui valident eux-mêmes au `blur` : le piège
 // du clic perdu n'est pas propre aux champs du design system.

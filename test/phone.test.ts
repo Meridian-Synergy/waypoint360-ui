@@ -230,7 +230,9 @@ describe('exempleInternational', () => {
     const APP = ['FR', 'BE', 'LU', 'DE', 'CH', 'NL', 'ES', 'IT', 'PT', 'GB', 'IE', 'AT',
       'DK', 'SE', 'NO', 'FI', 'PL', 'CZ', 'SK', 'HU', 'RO', 'BG', 'HR', 'SI',
       'GR', 'EE', 'LV', 'LT', 'MT', 'CY', 'IS', 'LI', 'US', 'CA',
-      'MC', 'AD', 'AU', 'NZ', 'JP', 'KR', 'SG', 'AE', 'SA', 'IL', 'IN', 'BR', 'MX', 'ZA']
+      'MC', 'AD', 'AU', 'NZ', 'JP', 'KR', 'SG', 'AE', 'SA', 'IL', 'IN', 'BR', 'MX', 'ZA',
+      'CN', 'TW', 'HK', 'TH', 'MY', 'ID', 'VN', 'PH', 'TR', 'QA', 'UA', 'RS',
+      'AR', 'CL', 'CO', 'PE', 'MA', 'DZ', 'TN', 'SN', 'CI', 'EG', 'NG', 'KE']
     for (const c of APP.filter(c => c !== 'FR')) {
       expect(exempleInternational(c), c).not.toMatch(/^\+33\b/)
       expect(toE164(exempleInternational(c), c), c).not.toBeNull()
